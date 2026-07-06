@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login – The Sam Register</title>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- Firebase SDK - load first -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-analytics-compat.js"></script>
+    <!-- Firebase initialization - must come after SDK -->
+    <script src="/js/fb-init.js"></script>
+    <!-- App scripts - load after Firebase -->
+    <script src="/js/login.js"></script>
+  </head>
+  <body>
+    <main class="container narrow">
+      <section class="card">
+        <h1>Sign In</h1>
+        <form id="loginForm">
+          <label>Email<input type="email" id="email" required></label>
+          <label>Password<input type="password" id="password" required></label>
+          <label>Username (on signup)<input type="text" id="username" placeholder="optional"></label>
+          <div class="actions">
+            <button class="btn" type="submit">Login</button>
+            <button class="btn secondary" type="button" id="signupBtn">Create account</button>
+          </div>
+          <div id="loginStatus" class="status" aria-live="polite"></div>
+        </form>
+      </section>
+      <p class="muted">Demo: Auth required for UI, but downloads are public per rules.</p>
+    </main>
+  </body>
+  </html>
+
+

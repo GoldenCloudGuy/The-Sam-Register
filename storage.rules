@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Craft rules based on data in your Firestore database
+// allow write: if firestore.get(
+//    /databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin;
+service firebase.storage {
+  match /b/{bucket}/o {
+    // WARNING: Open mode for dev/demo only. This allows anyone to read/write.
+    // Switch to the secure mode below before production.
+    match /{allPaths=**} {
+      allow read, write: if true;
+    }
+
+    // SECURE MODE EXAMPLE (commented):
+    // match /apps/{slug}/{rest=**} {
+    //   allow read: if true; // or restrict to signed URLs only
+    //   allow write: if request.auth != null;
+    // }
+  }
+}

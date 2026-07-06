@@ -1,0 +1,24 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // WARNING: Open mode for dev/demo only. This allows anyone to read/write.
+    // Switch to the secure mode below before production.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+
+    // SECURE MODE EXAMPLE (commented):
+    // match /apps/{slug} {
+    //   allow read: if true; // or restrict if needed
+    //   allow create, update, delete: if request.auth != null;
+    //   match /releases/{version} {
+    //     allow read: if true;
+    //     allow create, update: if request.auth != null
+    //       && request.resource.data.slug == slug
+    //       && request.resource.data.version == version;
+    //     allow delete: if request.auth != null;
+    //   }
+    // }
+  }
+}

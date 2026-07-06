@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sam Register – Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- Firebase SDK - load first -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-functions-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-analytics-compat.js"></script>
+    <!-- Firebase initialization - must come after SDK -->
+    <script src="/js/fb-init.js"></script>
+    <!-- JSZip library -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <!-- App scripts - load after Firebase -->
+    <script src="/js/common.js"></script>
+    <script src="/js/index.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">The Sam Register</div>
+      <nav>
+        <a class="btn link" href="/app.html">Apps</a>
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="card">
+        <h2>New Upload</h2>
+        <form id="uploadForm">
+          <div class="grid">
+            <label> Name
+              <input type="text" id="name" required>
+            </label>
+            <label> Slug
+              <input type="text" id="slug" required>
+            </label>
+          </div>
+          <label> Description
+            <textarea id="description" rows="3" placeholder="What is this release?"></textarea>
+          </label>
+          <div class="grid">
+            <label> Version
+              <input type="text" id="version">
+            </label>
+            <label> Artifact (.zip or folder)
+              <input type="file" id="fileInput" accept=".zip" />
+              <input type="file" id="folderInput" webkitdirectory directory multiple />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn">Upload</button>
+            <button type="button" id="pauseBtn" class="btn secondary" disabled>Pause</button>
+            <button type="button" id="resumeBtn" class="btn secondary" disabled>Resume</button>
+          </div>
+          <div class="progress"><div id="progressBar" class="progress-bar" style="width:0%"></div></div>
+          <div id="status" class="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>My Apps</h2>
+        <div id="appsList" class="cards"></div>
+      </section>
+    </main>
+  </body>
+</html>
